@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veronica Kushner Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  formal, warm; a researcher's portfolio read by faculty
+   IDEA   the printed PDF portfolio, as a site: slate covers, brass rules, lab-notebook figures
+   PICTURE her own photographs and plots, large, captioned like a paper
+   COLOUR white ground, slate #2E3D55 bands, brass #B08D57 accent (her poster palette)
+   TYPE   Source Serif 4 display + Inter text
+   LAYOUT slate hero with portrait; each project = fact sidebar + text, then a figure grid */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141b);--ink:light-dark(#1f242c,#e6e9ee);--muted:light-dark(#5a6372,#a3abb8);--slate:#2e3d55;--slate2:light-dark(#eef1f5,#18202c);--brass:#b08d57;--rule:light-dark(#dde2e8,#2a3342)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;letter-spacing:-.015em;text-wrap:balance;margin:0}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.alt{background:var(--slate2)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--slate);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
+nav .me{font-family:"Source Serif 4",serif;font-weight:700;font-size:18px;white-space:nowrap;text-decoration:none}
+nav .links{display:flex;gap:18px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;font-size:14px;color:#dfe5ee;padding:16px 0;border-bottom:2px solid transparent}
+nav .links a:hover,nav .links a:focus-visible{color:#fff;border-color:var(--brass);outline:none}
+/* hero */
+.hero{background:var(--slate);color:#fff;border-bottom:4px solid var(--brass)}
+.hero>.wrap:first-child{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .label{color:var(--brass);font-weight:600;font-size:15px;margin:0 0 10px}
+.hero h1{font-size:clamp(38px,5.5vw,60px)}
+.hero .tag{font-family:"Source Serif 4",serif;font-size:clamp(19px,2.2vw,24px);color:#e3e8ef;margin:14px 0 6px}
+.hero .deg{color:#b9c3d1;font-size:15px;margin:0 0 22px}
+.hero .focus{font-size:17px;max-width:58ch;color:#eef1f5;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--brass);border-radius:4px;text-decoration:none;font-weight:500;font-size:15px;color:#fff}
+.btn.solid{background:var(--brass);color:#1b2230}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.portrait{border:3px solid var(--brass);border-radius:4px;aspect-ratio:1/1.05;object-fit:cover;width:100%}
+.strip{display:grid;grid-template-columns:1fr .5fr 1fr;gap:12px;margin-top:clamp(28px,4vw,48px)}
+.strip img{width:100%;height:clamp(160px,24vw,300px);object-fit:cover;border-radius:3px;background:#000}
+.strip img.contain{object-fit:contain;background:#f2f2f0}
+/* contents */
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:14px;margin-top:22px}
+.toc a{display:block;text-decoration:none;border:1px solid var(--rule);border-left:3px solid var(--brass);border-radius:4px;padding:14px 16px;background:var(--bg)}
+.toc a:hover,.toc a:focus-visible{border-color:var(--brass);outline:none}
+.toc b{font-family:"Source Serif 4",serif;font-size:18px;display:block;margin-bottom:4px}
+.toc span{font-size:14px;color:var(--muted)}
+.skills{margin-top:30px;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 24px;font-size:15px}
+.skills dt{font-weight:600;color:var(--brass)}
+.skills dd{margin:0}
+/* projects */
+.head{margin-bottom:26px}
+.head h2{font-size:clamp(28px,3.6vw,42px)}
+.head p{color:var(--muted);margin:8px 0 0;font-size:15px}
+.rule{width:44px;height:2px;background:var(--brass);margin:0 0 14px}
+.proj{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:clamp(22px,3.5vw,48px)}
+.facts{background:var(--slate2);border-radius:4px;padding:18px;font-size:14px;align-self:start}
+.alt .facts{background:var(--bg)}
+.facts dt{font-weight:600;color:var(--brass);font-size:13px;margin-top:12px}
+.facts dt:first-child{margin-top:0}
+.facts dd{margin:2px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tags span{background:color-mix(in srgb,var(--slate) 12%,transparent);color:var(--ink);border-radius:3px;padding:2px 7px;font-size:12.5px;font-weight:500}
+.text h3{font-size:21px;margin:22px 0 8px}
+.text h3:first-child{margin-top:0}
+.text p{margin:0 0 10px;max-width:72ch}
+.text ul{margin:0 0 10px;padding-left:1.2em;max-width:72ch}
+.text li{margin-bottom:6px}
+.text li::marker{color:var(--brass)}
+.figs{display:grid;gap:18px;margin-top:30px}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+figure{margin:0}
+figure img{border-radius:3px;border:1px solid var(--rule);background:#fff}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:7px;line-height:1.45}
+.even img{width:100%;aspect-ratio:var(--r,4/3);object-fit:cover}
+.even img.contain{object-fit:contain}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14.5px;margin:6px 0 12px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 14px 6px 0;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600}
+.note{font-size:13.5px;color:var(--muted)}
+.course{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:26px 0;border-top:1px solid var(--rule)}
+.course:first-of-type{border-top:0;padding-top:0}
+.course h3{font-size:24px}
+.course .meta{color:var(--brass);font-weight:600;font-size:14px;margin:6px 0 12px}
+footer{background:var(--slate);color:#e3e8ef;border-top:4px solid var(--brass)}
+footer h2{color:#fff;font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+footer p{max-width:60ch}
+footer .small{font-size:13px;color:#b9c3d1;margin-top:28px}
+@media(max-width:860px){.proj,.course{grid-template-columns:minmax(0,1fr)}.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero>.wrap:first-child{grid-template-columns:minmax(0,1fr)}.portrait{max-width:280px}.strip{grid-template-columns:1fr 1fr}.strip img:nth-child(2){display:none}.c2,.c3{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr);gap:2px}.skills dd{margin-bottom:10px}nav .me{display:none}nav .links{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+  <a class="me" href="#top">Veronica Kushner</a>
+  <div class="links">
+    <a href="#mira">Blood pressure wearable</a>
+    <a href="#sleeve">Elbow sleeve</a>
+    <a href="#garment">Sensing garment</a>
+    <a href="#aerospike">Aerospike</a>
+    <a href="#courses">Course projects</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <p class="label">Engineering portfolio</p>
+    <h1>Veronica Kushner</h1>
+    <p class="tag">Wearable sensing &amp; soft actuation for pediatric healthcare</p>
+    <p class="deg">B.S. Mechanical Engineering &amp; Music, Yale University '27</p>
+    <p class="focus">I hope to develop growth-adaptive pediatric wearable robotic technology that provides physical rehabilitation support, continuous biosignal monitoring, and child-focused design.</p>
+    <div class="btns">
+      <a class="btn solid" href="#mira">See the work</a>
+      <a class="btn" href="https://www.linkedin.com/in/veronica-kushner/">LinkedIn</a>
+      <a class="btn" href="mailto:veronica.kushner@yale.edu">veronica.kushner@yale.edu</a>
+    </div>
+  </div>
+  <img class="portrait" src="img/portrait.jpg" alt="Veronica in the lab wearing the blood pressure sleeve on her upper arm">
+</div>
+<div class="wrap strip">
+  <img src="img/mira-sleeve.jpg" alt="Blood pressure sleeve on the upper arm with the MIRA app">
+  <img class="contain" src="img/garment-session.jpg" alt="Full-body sensing garment during a data collection session">
+  <img src="img/actuator-27psi.jpg" alt="Soft elbow actuator bending the arm at 27 psi">
+</div>
+</header>
+
+<section class="band" aria-labelledby="contents"><div class="wrap">
+  <div class="rule"></div><h2 id="contents" style="font-size:clamp(26px,3vw,34px)">Projects</h2>
+  <div class="toc">
+    <a href="#mira"><b>Cuffless maternal blood pressure wearable</b><span>ECG + PPG sleeve that estimates SBP/DBP on-device, toward earlier detection of preeclampsia.</span></a>
+    <a href="#sleeve"><b>Soft robotic elbow sleeve</b><span>Pneumatic actuators with embedded IMUs for elbow support and motion-intent detection.</span></a>
+    <a href="#garment"><b>Proprioceptive sensing garment</b><span>Second-skin garment with 24 capacitive strain sensors, scaled from adults to toddlers.</span></a>
+    <a href="#aerospike"><b>Cold-flow gimbaled aerospike</b><span>Senior capstone: cold-gas test stand, linear-actuator gimbal, MATLAB layout tool.</span></a>
+    <a href="#courses"><b>Course projects</b><span>Reconfigurable cam mechanism, SATLab CubeSat, and a self-balancing motorcycle.</span></a>
+    <a href="#teaching"><b>Teaching &amp; mentoring</b><span>FIRST mentor since 2017; Yale tutor and ULA; gear train forces lecture.</span></a>
+  </div>
+  <dl class="skills">
+    <dt>Embedded systems</dt><dd>C/C++ firmware on RP2350 (dual-core, PSRAM, LittleFS), Arduino, BLE GATT services, Wi-Fi/TCP, I²C sensor integration</dd>
+    <dt>Biosignals &amp; data</dt><dd>ECG/PPG acquisition, PAT extraction and signal-quality analysis, Python (pandas, scikit-learn, XGBoost), MATLAB, PulseDB</dd>
+    <dt>Design &amp; fabrication</dt><dd>SolidWorks (incl. Motion Study), 3D printing, laser cutting, silicone molding and casting, textile and e-textile prototyping</dd>
+    <dt>Experimental methods</dt><dd>6-axis force/torque characterization, video angle analysis (Kinovea), cuff-referenced BP benchmarking, Schlieren imaging, IRB human-subjects data collection</dd>
+    <dt>Other</dt><dd>Stepper motor control, pneumatic pump circuits, lab SOP and methods documentation, LaTeX</dd>
+  </dl>
+</div></section>
+
+<section class="band alt" id="mira"><div class="wrap">
+  <div class="head"><div class="rule"></div><h2>Cuffless maternal blood pressure wearable</h2><p>URI Wearable Biosensing Laboratory · Prof. Kunal Mankodiya · Wearable design, biosensing, ML modeling</p></div>
+  <div class="proj">
+    <dl class="facts">
+      <dt>Role</dt><dd>Lead developer: untethered wearable design, electronics, signal-processing pipeline, and embedded firmware</dd>
+      <dt>When</dt><dd>Summer 2026–present</dd>
+      <dt>Team</dt><dd>Veronica Kushner, Nimra Imdad, Alaa Al-Nimes, Kunal Mankodiya; maternal-fetal medicine collaborators at Brown University</dd>
+      <dt>Funding</dt><dd>Yale Summer Experience Award</dd>
+      <dt>Hardware</dt><dd>SparkFun Thing Plus RP2350; AD8232 ECG front end digitized by an ADS1219 24-bit ADC; MAX30102 PPG</dd>
+      <dt>Presented</dt><dd>Poster, Yale Biomedical Engineering Conference, November 7, 2026</dd>
+      <dt>Skills</dt><dd class="tags"><span>C/C++</span><span>Python</span><span>BLE</span><span>ML</span><span>Signal processing</span><span>3D printing</span><span>E-textiles</span></dd>
+    </dl>
+    <div class="text">
+      <h3>Motivation</h3>
+      <p>Hypertensive disorders of pregnancy, particularly preeclampsia, contribute to an estimated 30,000 maternal deaths and 500,000 fetal deaths annually. Outcomes depend heavily on early detection, yet blood pressure monitoring relies on intermittent cuff readings that can miss dangerous trends between visits. Cuffless approaches estimate BP from pulse arrival time (PAT): the delay between the ECG R-peak and the arrival of the pulse wave (PPG) at a peripheral site.</p>
+      <h3>System development</h3>
+      <p>Collaborating with maternal/fetal doctors, I learned of the clinical need for continuous BP monitoring for early preeclampsia detection. From this feedback, I developed a wearable upper-arm sleeve that acquires synchronized ECG and PPG signals, estimates systolic (SBP) and diastolic (DBP) BP on the device, and sends results wirelessly to a smartphone.</p>
+      <ul>
+        <li><b>Hardware and sleeve.</b> The electronics are integrated into a custom fabric sleeve, with conductive fabric wiring the electrodes to the circuit and an iteratively designed 3D-printed enclosure (7 × 4 × 2 cm). ECG and PPG acquisition is synchronized to about 2.9 µs at ~200 Hz.</li>
+        <li><b>Electrode placement study.</b> Compared two upper-arm ECG configurations with synchronized recordings to ground-truth chest ECG readings. Longitudinal placement gave more stable PAT (SD 35.0 vs. 61.8 ms), a larger ECG amplitude, and consistent R-peak detection, and was adopted for the device.</li>
+        <li><b>Signal processing and models.</b> QRS-focused ECG filtering with beat-quality and RR-interval checks; PPG feet detected at the waveform minimum preceding the systolic upstroke. These detector refinements reduced PAT SD from 42.7 to 24.2 ms (about 43%). Population XGBoost and random forest models for SBP and DBP estimation were trained on public PulseDB data.</li>
+        <li><b>Embedded firmware.</b> Both models and the full feature pipeline were ported to C and run on the microcontroller, with the final SBP/DBP values sent over a custom Bluetooth Low Energy interface to the MIRA iOS app.</li>
+      </ul>
+      <h3>From Python pipeline to a self-contained wearable</h3>
+      <p>The RP2350's two cores split the work: Core 0 runs acquisition and inference (2-minute window → filter → detect → features → SBP/DBP models), and Core 1 handles BLE, sharing a mutex-guarded result. Each window sends an 8-byte reading (SBP×10, DBP×10, timestamp) to the app. Getting there meant a chain of isolated fixes:</p>
+      <ul>
+        <li><b>Memory.</b> Moved large buffers into PSRAM to fix a RAM overflow, then added an SRAM staging buffer when PSRAM writes stretched each 2-minute window to ~6 minutes.</li>
+        <li><b>Detection bug.</b> A PPG peak/foot scanner flaw let close false peaks claim the same foot; a single-pass alternating scanner took a failing recording from 0 to 94 matched beats with no regressions.</li>
+        <li><b>Verification.</b> On identical recordings, the embedded models matched the Python models within 0.2 mmHg, and beat counts agreed within about 10 beats.</li>
+      </ul>
+      <h3>Cuff-referenced benchmark</h3>
+      <p>Nine paired tests against a reference cuff (3 participants) did not meet AAMI criteria: SBP was overestimated in all 9 tests, while DBP errors were smaller and mixed in direction. About 78% of squared SBP error was a constant offset, and outputs stayed in a narrow band rather than following the cuff. This pattern is consistent with a population model trained on clinical PulseDB recordings being applied to young adults with low-normal BP. A single-subject pilot of subject-specific offset correction gave an SBP R² of 0.87 (too small a sample to support accuracy claims).</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Benchmark vs. cuff (mmHg)</th><th>SBP</th><th>DBP</th><th>AAMI</th></tr></thead>
+        <tbody><tr><td>Mean error</td><td>+19.2</td><td>+4.0</td><td>±5</td></tr><tr><td>SD of error</td><td>10.7</td><td>9.5</td><td>≤8</td></tr><tr><td>MAE</td><td>19.2</td><td>9.1</td><td>–</td></tr></tbody>
+      </table></div>
+      <h3>Next steps</h3>
+      <p>(1) Subject-specific calibration; (2) training or fine-tuning on data recorded by this device; (3) a larger cuff-referenced protocol with simultaneous readings and induced BP variation, which I organized in a 22-page experimental methods manual for cuff-labeled data collection and subject-specific calibration. Development continues with maternal-fetal medicine researchers at Brown University.</p>
+    </div>
+  </div>
+  <div class="figs c4 even" style="--r:3/4">
+    <figure><img src="img/mira-sleeve-flat.jpg" alt="Sleeve laid flat"><figcaption>Sleeve laid flat with snap ECG leads and velcro closure.</figcaption></figure>
+    <figure><img src="img/mira-enclosure.jpg" alt="Open enclosure"><figcaption>Open 3D-printed enclosure with the stacked acquisition boards.</figcaption></figure>
+    <figure><img class="contain" src="img/mira-board-ecg.jpg" alt="ECG and ADC board"><figcaption>ECG front end and ADS1219 ADC stacked on the RP2350.</figcaption></figure>
+    <figure><img class="contain" src="img/mira-board-ppg.jpg" alt="PPG board"><figcaption>Skin-facing MAX30102 PPG sensor.</figcaption></figure>
+  </div>
+  <div class="figs c3">
+    <figure><img src="img/mira-electrodes.png" alt="Electrode placement comparison"><figcaption>Longitudinal vs. circumferential ECG electrode placement; longitudinal was adopted.</figcaption></figure>
+    <figure><img src="img/mira-pipeline.png" alt="Signal processing pipeline and app"><figcaption>Signal processing pipeline and MIRA iOS app.</figcaption></figure>
+    <figure><img src="img/mira-poster.jpg" alt="Veronica presenting the poster"><figcaption>Presenting the poster at the Yale Biomedical Engineering Conference, November 7, 2026.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="sleeve"><div class="wrap">
+  <div class="head"><div class="rule"></div><h2>Soft robotic sleeve for elbow flexion/extension assistance</h2><p>Yale Faboratory · Prof. Rebecca Kramer-Bottiglio · IMU sensing, pneumatic actuation</p></div>
+  <div class="proj">
+    <dl class="facts">
+      <dt>Role</dt><dd>Lead developer: custom pneumatic actuators, extension wedge, sleeve and electronics integration, experimental system characterization</dd>
+      <dt>When</dt><dd>January 2025–May 2026</dd>
+      <dt>Team</dt><dd>Veronica Kushner, Dr. Rawan Omar, Esteban Figueroa, Prof. Rebecca Kramer-Bottiglio</dd>
+      <dt>Skills</dt><dd class="tags"><span>Silicone casting</span><span>Soft actuators</span><span>F/T sensing</span><span>Python</span><span>MATLAB</span><span>3D printing</span><span>Lab documentation</span></dd>
+    </dl>
+    <div class="text">
+      <h3>Motivation</h3>
+      <p>Soft actuators have revolutionized wearable motion-assistive devices, merging functionality with lightweight design. Current soft pneumatic systems, however, are limited in portability because they require compressors and air tanks, and effective control remains challenging due to reliance on external sensing systems that are not well integrated into the device.</p>
+      <h3>System development</h3>
+      <p>A soft robotic sleeve that integrates silicone pneumatic actuators and embedded inertial measurement units for elbow flexion/extension support and motion-intent detection. It combines 3D-printed extension pieces and fabric wrapping for stability, user comfort and increased tip-force output, and integrates IMU sensors into the extension pieces to incorporate motion sensing directly into the actuator, removing the need for an external motion sensor network.</p>
+      <ul>
+        <li>11-chamber PneuNet of molded silicone (Dragon Skin 30) and impregnated muslin, 16.5 cm gauge length.</li>
+        <li>18 cm 3D-printed PLA extension wedges increase the lever arm L at which tip force F acts about the elbow (ΣT = ΣFL), with BNO085 IMUs mounted in fixed slots so their spacing is always known for elbow-angle calibration.</li>
+        <li>Nylon fabric housing constrains wasteful radial expansion, increasing robustness and uniform inflation; driven by an untethered pump circuit.</li>
+      </ul>
+      <h3>Standardized fabrication procedure</h3>
+      <p>Early actuators burst prematurely at stress concentrations from uncured silicone. I traced this to a compound in plastic gloves and to mold-release contamination, and established a glove-free, slow-pour, pressure-chamber process that produced a consistent set of samples for characterization. I documented the full fabrication and characterization procedures in the lab's 110-page methods manual.</p>
+    </div>
+  </div>
+  <div class="figs c2">
+    <figure><img src="img/fab-stages.png" alt="Actuator stages and schematic"><figcaption>(a) Base 11-chamber PneuNet actuator; (b) completed actuator with extension wedges and nylon fabric housing; (c) schematic of the device, bisected to show the PneuNet, extensions, embedded IMUs, and fabric housing.</figcaption></figure>
+    <figure><img src="img/fab-molds.jpg" alt="Molds and cured actuators"><figcaption>3D-printed actuator molds and cured silicone actuators set on silicone-impregnated muslin.</figcaption></figure>
+  </div>
+
+  <div class="proj" style="margin-top:44px">
+    <div class="text" style="grid-column:1/-1">
+      <h3>Characterization against clinical benchmarks</h3>
+      <p>On an optical-table setup with a 6-axis visual force/torque sensor, I characterized four transient design stages (base, partially wrapped, extension, and fully wrapped actuators) at 4 psi increments, with 3 repetitions on each of 3 specimens. Additional experiments measured maximum inflation pressure, bending angle on the arm (photographs analyzed in Kinovea), and sustained pressure holding. I wrote the Python data-collection and processing scripts; Esteban Figueroa contributed the inflation control code.</p>
+      <ul>
+        <li>Force and torque increase monotonically with pressure; the relationship is nonlinear but highly consistent across samples and trials.</li>
+        <li>Wrapping and extensions led to a ~150% increase in force and ~300% increase in torque at 20 psi.</li>
+        <li>Maximum output of approximately 5.5 Nm at ~27 psi, with stable operation up to ~24 psi, within the literature's 4.4–7.2 Nm torque range and 15–25 psi operating range.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="figs c3">
+    <figure><img src="img/fab-ft-setup.jpg" alt="Force torque characterization setup"><figcaption>F/T characterization setup: actuator mounted over the 6-axis visual F/T sensor, driven by the pump circuit.</figcaption></figure>
+    <figure><img src="img/fab-force.png" alt="Force vs pressure plot"><figcaption>Average tip force vs. pressure for the four design stages.</figcaption></figure>
+    <figure><img src="img/fab-torque.png" alt="Torque vs pressure plot"><figcaption>Average bending torque vs. pressure for the four design stages.</figcaption></figure>
+  </div>
+  <div class="text" style="margin-top:34px">
+    <h3>Bending on the arm</h3>
+    <p>Inflating from 0 to 27 psi bent the elbow from approximately 162° to ~62°, corresponding to ~100° of controlled motion and enabling support for tasks such as typing, reaching, and object manipulation.</p>
+  </div>
+  <figure style="margin-top:10px"><img src="img/fab-bending.jpg" alt="Bending sequence from 0 to 27 psi" style="width:100%"><figcaption>Bending on the arm from 0 to 27 psi, with angles measured in Kinovea.</figcaption></figure>
+  <div class="text" style="margin-top:30px">
+    <h3>Next steps</h3>
+    <p>(1) Optimize the motion intent-detection pipeline; (2) characterize fatigue over many cycles; (3) conduct activity of daily living (ADL) trials. From this experience, I am inspired to explore how variable-stiffness actuators could allow kinematic-support wearables to adapt to a child's changing limb mass and increasingly complex ADLs.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="garment"><div class="wrap">
+  <div class="head"><div class="rule"></div><h2>Proprioceptive sensing garment</h2><p>Yale Faboratory · Prof. Rebecca Kramer-Bottiglio · Full-body e-textile capacitive sensing, child-focused design</p></div>
+  <div class="proj">
+    <dl class="facts">
+      <dt>Role</dt><dd>Developed the e-textile sensor network and data acquisition electronics; scaled the adult-sized garment to toddler sizes</dd>
+      <dt>When</dt><dd>September 2024–May 2026</dd>
+      <dt>Team</dt><dd>Rawan Omar, Jue Wang, Teresa Nguyen, Veronica Kushner, Yan Peng, Julie M. Orlando, Laura A. Prosser, Celia Reina, David Cereceda, Rebecca Kramer-Bottiglio</dd>
+      <dt>Funding</dt><dd>Yale College Dean's Research Fellowship (2025)</dd>
+      <dt>Presented</dt><dd>"Cross-User Textile Wearable Motion Capture via Simulation-Linked Learning," poster, 9th IEEE Conference on Soft Robotics (RoboSoft), Kanazawa, Japan, April 2026</dd>
+      <dt>Skills</dt><dd class="tags"><span>Capacitive sensing</span><span>E-textiles</span><span>Data acquisition electronics</span><span>Garment fabrication</span><span>IRB research</span><span>Child-centered design</span></dd>
+    </dl>
+    <div class="text">
+      <h3>The garment</h3>
+      <p>A second-skin, full-body garment that uses capacitive strain sensors for proprioception, tracking the wearer's body motion without the rigid cameras or markers of conventional motion capture. The team links the garment's sensor data to simulation-based learning so that kinematic tracking can transfer across users and body sizes.</p>
+      <h3>My contributions</h3>
+      <ul>
+        <li><b>Sensor network.</b> Developed an e-textile network of 24 capacitive strain sensors, supporting within-user kinematic tracking at R² = 0.83.</li>
+        <li><b>Readout electronics.</b> Designed compact multi-channel capacitive readout electronics, reducing wiring bulk and fabric-to-wire error.</li>
+        <li><b>Scaling to toddlers.</b> Scaled the garment from adults to toddlers, refining the sensor design to increase signal resolution across body scales and supporting cross-user kinematic tracking without external motion capture.</li>
+        <li><b>Child-centered design.</b> Applied caregiver-informed design and custom garment fabrication: bamboo-fiber textile for tactile and thermal comfort, with an integrated zipper closure for donning ease.</li>
+        <li><b>Clinical collaboration.</b> Collaborated with University of Pennsylvania childhood cerebral palsy researchers and participated in multi-session, IRB-approved data collection with two toddlers.</li>
+      </ul>
+      <h3>Personal impact</h3>
+      <p>Co-presenting at RoboSoft 2026 in Japan, I learned how restricted patient access and IRB regulations limit pediatric wearable technology development. In future research, I plan to explore how pediatric wearables can be designed to adapt as musculoskeletal geometry changes over time.</p>
+    </div>
+  </div>
+  <div class="figs c4 even" style="--r:3/4">
+    <figure><img class="contain" src="img/garment-full.jpg" alt="Adult garment laid out"><figcaption>Adult-sized full-body sensing garment.</figcaption></figure>
+    <figure><img src="img/garment-toddler.jpg" alt="Toddler garment"><figcaption>Toddler-scaled garment with bamboo-fiber textile and zipper closure.</figcaption></figure>
+    <figure><img src="img/garment-sizing.jpg" alt="Measuring sensor placement"><figcaption>Measuring sensor placement while scaling to toddler size.</figcaption></figure>
+    <figure><img src="img/garment-poster.jpg" alt="Presenting at RoboSoft"><figcaption>Presenting the poster at IEEE RoboSoft 2026, Kanazawa, Japan.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="aerospike"><div class="wrap">
+  <div class="head"><div class="rule"></div><h2>Cold-flow gimbaled aerospike nozzle</h2><p>Senior capstone · MENG 4137/4138: Mechanical Design: Process and Implementation · Group 10</p></div>
+  <div class="proj">
+    <dl class="facts">
+      <dt>Role</dt><dd>Lead for experimental design and data collection systems; gimbal actuator analysis and selection; assisted with test stand construction and gimbal control</dd>
+      <dt>When</dt><dd>September 2026–May 2027</dd>
+      <dt>Team</dt><dd>Veronica Kushner, Diana Cao, Katie Meine, Ava Schwarz, Zachary Steinglass</dd>
+      <dt>Facilities</dt><dd>Yale Undergraduate Aerospace Association lab; wind tunnel for hot-wire calibration</dd>
+      <dt>Status</dt><dd>Prototype 1 (3D-printed test stand and preliminary spike) complete; Prototype 2 (assembled stand, machined aluminum spike, static flow tests) in progress</dd>
+      <dt>Skills</dt><dd class="tags"><span>MATLAB</span><span>Mechanism geometry</span><span>Concept selection</span><span>Compressible flow</span><span>Schlieren</span><span>Test planning</span></dd>
+    </dl>
+    <div class="text">
+      <h3>Motivation</h3>
+      <p>Rocket engines with conventional bell-shaped nozzles experience changes in flow expansion across varying altitudes, causing them to lose thrust and efficiency. Aerospike engines naturally compensate for changes in atmospheric pressure, but have seen limited practical implementation due to manufacturing complexity, cooling challenges, and limited experimental data. We are investigating one aspect that has received relatively little experimental attention: the behavior of flow over an aerospike while the engine is actively gimbaled for thrust vector control.</p>
+      <h3>System design</h3>
+      <ul>
+        <li><b>Concept selection.</b> Screened six thrust-vector-control methods, then ranked the top three in a weighted Pugh matrix: electric linear-actuator gimbal (3.60) over servo + linkage (3.35) and pneumatic (2.05).</li>
+        <li><b>Gimbal.</b> Two orthogonal linear electric actuators, with pin joints at the frame and universal joints at the spike, give a −15° to +15° 3D sweep plus a 2D planar sweep for Schlieren imaging. The spike's weight is carried by a cantilevered support on the test stand, not by the actuators.</li>
+        <li><b>Test stand.</b> 80/20 aluminum frame and backplate, checked against an overestimated worst-case bending load, with a 2 ft × 2 ft plexiglass flow-analysis enclosure that keeps the walls clear of the rotating plume.</li>
+        <li><b>Nozzle and feed system.</b> Two-part pressurization chamber and spike joined by a bolt circle with O-ring seals and an annular throat, fed through a regulator, manual vent, and solenoid run valve, with a thermocouple and pressure transducer upstream of the chamber.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="figs c2">
+    <figure><img src="img/aero-pid.png" alt="Feed system P&amp;ID"><figcaption>Feed system P&amp;ID: CO₂ supply, pressure regulator, manual vent, optional expansion tank, pressure and temperature sensing, and solenoid run valve to the aerospike chamber.</figcaption></figure>
+    <figure><img src="img/aero-teststand.png" alt="Test stand assembly drawing"><figcaption>Prototype 1 test stand assembly drawing: frame, backplate, gimbal joint, linear actuators, and aerospike.</figcaption></figure>
+  </div>
+  <div class="text" style="margin-top:40px">
+    <h3>Gimbal actuator layout from the law of cosines</h3>
+    <p>To sweep the nozzle through ±15°, each actuator must be mounted offset and angled from the nozzle axis. Where its two end points sit determines whether the sweep fits inside the actuator's stroke and how much torque it can deliver.</p>
+    <p>I wrote a MATLAB tool that models the fixed pivot C, frame mount A (distance L₁), and nozzle mount B (distance L₂) as a triangle whose side AB is the actuator: AB² = L₁² + L₂² − 2L₁L₂cos(∠ACB).</p>
+    <ul>
+      <li>Sweeps a 1000 × 1000 grid of (L₁, L₂) and marks the layouts where the required length at both ends of the sweep (75° and 105°) fits within the actuator's limits.</li>
+      <li>Among feasible layouts, chooses the one that maximizes the worst-case moment arm, since torque = force × arm.</li>
+      <li>I ran it for four off-the-shelf electric push actuators; the results directly informed our actuator purchase and placement for Prototype 2.</li>
+    </ul>
+    <div class="scroll"><table>
+      <thead><tr><th>Actuator stroke</th><th>Layout L₁ / L₂ (mm)</th><th>Stroke used</th><th>Worst-case arm</th></tr></thead>
+      <tbody><tr><td>10 mm</td><td>20.0 / 66.8</td><td>99%</td><td>17.3 mm</td></tr><tr><td>30 mm</td><td>72.1 / 72.1</td><td>89%</td><td>43.9 mm</td></tr><tr><td>50 mm</td><td>97.3 / 97.3</td><td>72%</td><td>59.3 mm</td></tr><tr><td>100 mm</td><td>160.3 / 160.3</td><td>59%</td><td>97.6 mm</td></tr></tbody>
+    </table></div>
+    <p class="note">The 10 mm unit passes but uses 99% of its stroke with no clearance; longer strokes trade size for torque.</p>
+    <h3>Experimental plan</h3>
+    <p>(1) Static proof of concept on a 3D-printed spike; (2) static validation of the machined spike against CFD; (3) ±15° gimbal sweeps, checking symmetry. Schlieren imaging captures the shock structure.</p>
+  </div>
+  <div class="figs c2">
+    <figure><img src="img/aero-feasible.png" alt="Feasible layout region"><figcaption>MATLAB output for the 50 mm-stroke actuator: the shaded region marks every end-point layout that completes the sweep; the star (L₁ = L₂ = 97.3 mm) maximizes the worst-case moment arm.</figcaption></figure>
+    <figure><img src="img/aero-arm.png" alt="Actuator length and moment arm vs gimbal angle"><figcaption>Chosen 50 mm layout: required length stays within the actuator's 104.5–154.5 mm range across the ±15° sweep (dotted lines).</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band alt" id="courses"><div class="wrap">
+  <div class="head"><div class="rule"></div><h2>Course projects</h2></div>
+
+  <article class="course">
+    <div>
+      <img src="img/cam-mechanism.jpg" alt="Assembled reconfigurable cam mechanism" style="border-radius:3px">
+      <p class="note" style="margin-top:7px">Assembled mechanism: external cam frame, gear trains, and stepper motor supports.</p>
+    </div>
+    <div class="text">
+      <h3>Dynamically reconfigurable cam profile mechanism</h3>
+      <p class="meta">MENG 6278: Advanced Robotic Mechanisms (graduate course) · Spring 2026 · advised by Prof. Aaron Dollar</p>
+      <p>The fundamental limitation of cam mechanisms remains the reliance on fixed geometric profiles to generate motion. This project presents a dynamically reconfigurable cam mechanism that enables programmable variation of cam profiles through discrete, actuator-driven adjustments, extending traditional fixed-geometry cam systems into adaptable mechanical motion generators. I designed, built, and tested the mechanism, wrote the motor control code, and co-authored a conference-style paper with Prof. Dollar.</p>
+      <ul>
+        <li>Three concentric axles drive internal cams with three radial positions each (0.375, 0.5, 1 in), moving follower beams that set three profile points 120° apart.</li>
+        <li>Four stepper motors (4096 half-steps/rev) on 1:1 gear trains give uncoupled control of the frame and each internal cam.</li>
+        <li>Reconfiguration by relative step-frequency modulation: running an internal motor at fᵢ ≠ f₀ produces a controlled phase offset Δθᵢ = nΔθ(fᵢ − f₀)/f₀, so the profile changes while the cam rotates.</li>
+      </ul>
+      <p><b>Results.</b> With 3 states at 3 points (27 configurations), SolidWorks motion studies identified 10 distinct cam profiles after accounting for cyclic similarity. Load testing in 10 g increments showed maximum capacities of 100 g static and 50 g dynamic. Internal cams reconfigured faster than the external surface, identifying pin-slot friction as a limiting factor.</p>
+      <p><b>What I learned.</b> A spring-steel perimeter (from a tape measure) proved too stiff for motors within the project budget; force-loading tests bounded the spring force for reliable dynamic operation at about 0.5 N. Increasing spring stiffness improves cam surface continuity but directly reduces the system's ability to adapt its geometry under load.</p>
+      <div class="figs c2" style="margin-top:16px">
+        <figure><img src="img/cam-internals.png" alt="Cam internals CAD"><figcaption>CAD: internal cams, followers, independent control points, and concentric axles.</figcaption></figure>
+        <figure><img src="img/cam-profiles.png" alt="Ten cam profiles"><figcaption>The 10 unique cam profiles from SolidWorks Motion Study.</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="course">
+    <div><img src="img/satlab.jpg" alt="SATLab prototype" style="width:100%;border-radius:3px"><p class="note" style="margin-top:7px">SATLab prototype.</p></div>
+    <div class="text">
+      <h3>SATLab: a transportable CubeSat laboratory for bacteria</h3>
+      <p class="meta">MENG 185: Intro to Mechanical Design · Fall 2023 · team of 4</p>
+      <p><b>Goal.</b> Bacteria are essential to soil and plant sustainability, but no one has tested whether Earth bacteria can survive on other planets. SATLab is a transportable laboratory, in a 10 cm CubeSat form factor, for testing the effects of extraterrestrial UV, atmosphere, and pressure on bacterial colonies.</p>
+      <p><b>Design.</b> Nutrient-rich petri dish under a servo-driven rotating disk that exposes it through a hole in the lid; UV LEDs, heater and thermistor; mini camera to image the colonies; Arduino Nano 33 BLE Sense (IMU, barometer, temperature/humidity) with an Uno, relay modules, and a 3S LiPo pack, all housed in an aluminum chassis.</p>
+      <ul>
+        <li>Functional decomposition tree and FMEA drove the design: the highest-risk failure modes were the heater, battery, and lid.</li>
+        <li>Sized the lid motor (0.384 Nm torque) and balanced heater power against the battery constraint; replaced a hinged lid with a rotating disk.</li>
+      </ul>
+      <p><b>My role.</b> Led team management, the data collection systems (sensing, camera, and Arduino electronics), and the structural design of the CubeSat chassis.</p>
+    </div>
+  </article>
+
+  <article class="course">
+    <div><img src="img/moto.jpg" alt="Self-balancing motorcycle robot" style="border-radius:3px"><p class="note" style="margin-top:7px">Flywheel-balanced robotic motorcycle.</p></div>
+    <div class="text">
+      <h3>Autonomous self-balancing motorcycle</h3>
+      <p class="meta">MENG 390/ENAS 994: Mechatronics Laboratory · Spring 2025</p>
+      <p><b>Goal.</b> Program a flywheel-balanced robotic motorcycle to stay upright and autonomously drive a set distance for the class Grand Prix.</p>
+      <ul>
+        <li><b>Balance:</b> modeled the flywheel–motorcycle system in state space, converted it to a transfer function in MATLAB, and used root locus to confirm a stabilizable system; tuned the balance controller (Kp = −5885, Kd = −460, Kw = 0.2) on hardware.</li>
+        <li><b>Drive:</b> modeled forward motion as a discrete-time integrator, derived the closed-loop PD transfer function, and computed the motor gain from the datasheet (50:1 gearbox); settled on Kp = 0.3, Kd = 75.</li>
+        <li>A fixed-duty start tipped the bike over after ~1.5 ft, so we added rate-limited acceleration and a ±100% duty clamp to let it balance before driving, plus a distance tolerance that stops the drive while the flywheel keeps balancing.</li>
+      </ul>
+      <p><b>Outcome.</b> The motorcycle transitioned smoothly from rest, drove the required distance, and stayed balanced after stopping. We also modeled an IMU-based steering controller (roll/yaw to servo) but chose not to deploy it in the time available.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="band" id="teaching"><div class="wrap">
+  <div class="head"><div class="rule"></div><h2>Teaching &amp; mentoring</h2><p>Teaching the next generation of engineers</p></div>
+  <div class="proj">
+    <dl class="facts">
+      <dt>FIRST Robotics</dt><dd>FIRST LEGO League team mentor, 2017–2023; FTC Team 13181 (Shoreline Robotics) mentor, 2023–present; former team captain and lead designer</dd>
+      <dt>Yale</dt><dd>Tutor and Undergraduate Learning Assistant, including Prof. Ed Diehl's MENG 3125: Machine Elements and Manufacturing Processes</dd>
+      <dt>Lecture</dt><dd>Gear train forces, MENG 3125, November 2026</dd>
+      <dt>Skills</dt><dd class="tags"><span>Mentoring</span><span>Lecturing</span><span>Office hours</span><span>Robot design</span></dd>
+    </dl>
+    <div class="text">
+      <h3>FIRST Robotics mentoring: FLL and FTC</h3>
+      <p>I mentored FIRST LEGO League (FLL) teams from 2017 to 2023 and have mentored FIRST Tech Challenge (FTC) Team 13181, Shoreline Robotics, since 2023. As a FIRST Robotics alumna mentor, I have guided 12–18 year-old students through foundational engineering skills. I mentor 8–12 students each season, organize skill-building sessions for newer members, and run alumni mentorship events that connect current students with former members now studying and working in engineering.</p>
+      <h3>Yale tutor and Undergraduate Learning Assistant</h3>
+      <p>As a Yale tutor, I have helped undergraduates master difficult mechanical design problems. As a ULA for MENG 3125: Machine Elements and Manufacturing Processes, I run group office hours supporting students as they learn to design with shafts, fasteners, gears, bearings, springs, clutches, and brakes, and as they apply design-for-manufacturing principles in a semester-long machining project spanning waterjet cutting, lathe and mill work, threading, and sheet metal bending.</p>
+      <h3>Guest lecture: gear train forces</h3>
+      <p>This past November, my love for mentoring led me to teach an official lecture on gear train forces to 60 students in Yale's MENG 3125 course. In my homeschool background, I experienced how my teachers' contagious excitement and genuine curiosity created memorable learning opportunities. Bringing these qualities to my class, I built a deeper connection with my students than a large lecture typically allows.</p>
+      <h3>Why teaching</h3>
+      <p>I am pursuing a PhD to become a professor, lead a lab advancing pediatric wearable robotics, and teach the next generation of engineers.</p>
+    </div>
+  </div>
+  <figure style="margin-top:30px"><img src="img/lecture.jpg" alt="Veronica teaching the gear train forces lecture" style="width:100%;border-radius:3px"><figcaption>Teaching the gear train forces lecture to 60 students in MENG 3125.</figcaption></figure>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <h2>Get in touch</h2>
+  <p>I'm applying to PhD programs to build growth-adaptive wearable robotics for children. I'd be glad to talk about research, collaboration, or any of the projects here.</p>
+  <div class="btns" style="margin-top:16px">
+    <a class="btn solid" href="mailto:veronica.kushner@yale.edu">veronica.kushner@yale.edu</a>
+    <a class="btn" href="https://www.linkedin.com/in/veronica-kushner/">linkedin.com/in/veronica-kushner</a>
+  </div>
+  <p class="small">© 2026 Veronica Kushner · Yale University, Mechanical Engineering &amp; Music</p>
+</div></footer>
+
+</body>
+</html>
